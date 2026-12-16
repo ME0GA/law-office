@@ -29,7 +29,7 @@ public class ActivityPanel extends JPanel {
         add(scroll, BorderLayout.CENTER);
         JPanel bottom = new JPanel(new FlowLayout(FlowLayout.CENTER, 12, 8));
         bottom.setBackground(Theme.IVORY);
-        bottom.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
+        bottom.setComponentOrientation(Lang.en ? ComponentOrientation.LEFT_TO_RIGHT : ComponentOrientation.RIGHT_TO_LEFT);
         JButton refresh = Theme.button("تحديث", true);
         refresh.setPreferredSize(new Dimension(170, 46));
         refresh.addActionListener(e -> load());

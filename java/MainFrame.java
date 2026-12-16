@@ -124,7 +124,7 @@ public class MainFrame extends JFrame {
         Theme.CardPanel card = new Theme.CardPanel();
         card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
         card.setBorder(new javax.swing.border.EmptyBorder(26, 36, 26, 36));
-        card.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
+        card.setComponentOrientation(Lang.en ? ComponentOrientation.LEFT_TO_RIGHT : ComponentOrientation.RIGHT_TO_LEFT);
         card.setPreferredSize(new Dimension(370, 410));
         JLabel title = new JLabel(Lang.t("تغيير كلمة المرور"), SwingConstants.CENTER);
         title.setFont(Theme.TITLE);

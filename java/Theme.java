@@ -174,7 +174,7 @@ public class Theme {
             setCaretColor(GOLD2);
             setOpaque(false);
             setBorder(new EmptyBorder(9, 14, 9, 14));
-            setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
+            setComponentOrientation(Lang.en ? ComponentOrientation.LEFT_TO_RIGHT : ComponentOrientation.RIGHT_TO_LEFT);
             addFocusListener(new FocusAdapter() {
                 public void focusGained(FocusEvent e) { repaint(); }
                 public void focusLost(FocusEvent e) { repaint(); }
@@ -354,6 +354,7 @@ public class Theme {
             @Override public Component getTableCellRendererComponent(JTable table, Object v,
                     boolean sel, boolean foc, int row, int col) {
                 Component c = super.getTableCellRendererComponent(table, v, sel, foc, row, col);
+                if (v != null) setText(Lang.t(v.toString()));
                 setHorizontalAlignment(SwingConstants.CENTER);
                 setBorder(new EmptyBorder(4, 8, 4, 8));
                 if (!sel) { c.setBackground(row % 2 == 0 ? CARD : ROW2); c.setForeground(INK); }

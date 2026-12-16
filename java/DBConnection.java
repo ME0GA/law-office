@@ -30,7 +30,7 @@ public class DBConnection {
         try {
             Class.forName("oracle.jdbc.driver.OracleDriver");
         } catch (ClassNotFoundException e) {
-            throw new SQLException("درايفر Oracle مش موجود في المكتبات (ojdbc8.jar)", e);
+            throw new SQLException(Lang.t("درايفر Oracle مش موجود في المكتبات (ojdbc8.jar)"), e);
         }
         DriverManager.setLoginTimeout(5);
         Properties props = new Properties();

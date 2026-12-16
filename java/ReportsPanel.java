@@ -16,13 +16,13 @@ public class ReportsPanel extends JPanel {
         setLayout(new BorderLayout(0, 8));
         setBackground(Theme.IVORY);
         setBorder(Theme.screenFrame());
-        setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
+        setComponentOrientation(Lang.en ? ComponentOrientation.LEFT_TO_RIGHT : ComponentOrientation.RIGHT_TO_LEFT);
         add(Theme.titleBar("صفحة التقارير"), BorderLayout.NORTH);
 
         JPanel bar = new JPanel(new GridLayout(2, 3, 10, 10));
         bar.setBackground(Theme.IVORY);
         bar.setBorder(new EmptyBorder(10, 12, 0, 12));
-        bar.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
+        bar.setComponentOrientation(Lang.en ? ComponentOrientation.LEFT_TO_RIGHT : ComponentOrientation.RIGHT_TO_LEFT);
         String[] names = {
             "رول الجلسات اليومي والأسبوعي",
             "القضايا المتداولة",
@@ -37,9 +37,9 @@ public class ReportsPanel extends JPanel {
             bar.add(b);
         }
 
-        JPanel mid = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 2));
+        JPanel mid = new JPanel(new FlowLayout(Lang.en ? FlowLayout.LEFT : FlowLayout.RIGHT, 10, 2));
         mid.setBackground(Theme.IVORY);
-        mid.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
+        mid.setComponentOrientation(Lang.en ? ComponentOrientation.LEFT_TO_RIGHT : ComponentOrientation.RIGHT_TO_LEFT);
         caseField.setPreferredSize(new Dimension(140, 36));
         mid.add(Theme.label("كود القضية (لتقرير كشف الحساب):"));
         mid.add(caseField);

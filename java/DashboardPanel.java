@@ -177,9 +177,13 @@ public class DashboardPanel extends JPanel {
                 try (PreparedStatement ps = con.prepareStatement(qq[1])) {
                     ps.setString(1, q); ps.setString(2, q);
                     ResultSet rs = ps.executeQuery();
-                    while (rs.next())
+                    while (rs.next()) {
+                        String detail = rs.getString(4);
+                        if (detail != null && detail.startsWith("توكيل: "))
+                            detail = Lang.t("رقم التوكيل") + ": " + detail.substring(7);
                         searchModel.addRow(new Object[]{rs.getString(1), rs.getString(2),
-                                rs.getString(3), rs.getString(4)});
+                                rs.getString(3), detail});
+                    }
                 }
             }
             status.setText(Lang.t("نتائج البحث: ") + searchModel.getRowCount());

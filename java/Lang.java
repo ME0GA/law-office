@@ -265,6 +265,14 @@ public class Lang {
         EN.put("المدفوع", "Paid");
         EN.put("المتبقي", "Remaining");
         EN.put("المتبقي على الموكل", "Client Remaining");
+        EN.put("قضية", "Case");
+        EN.put("موكل", "Client");
+        EN.put("خصم", "Opponent");
+        EN.put("جلسة قريبة", "Upcoming Session");
+        EN.put("قضية محجوزة للحكم", "Case Reserved for Judgment");
+        EN.put("\nسبب الخطأ: ", "\nError reason: ");
+        EN.put("درايفر Oracle مش موجود في المكتبات (ojdbc8.jar)",
+                "Oracle driver is missing from the libraries (ojdbc8.jar)");
     }
 
     public static String t(String arabic) {

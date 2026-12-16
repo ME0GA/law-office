@@ -22,7 +22,7 @@ public class LoginScreen extends JFrame {
         Theme.CardPanel card = new Theme.CardPanel();
         card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
         card.setBorder(new EmptyBorder(36, 46, 36, 46));
-        card.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
+        card.setComponentOrientation(Lang.en ? ComponentOrientation.LEFT_TO_RIGHT : ComponentOrientation.RIGHT_TO_LEFT);
         card.setPreferredSize(new Dimension(430, 600));
 
         JLabel logo = new JLabel("⚖", SwingConstants.CENTER);
@@ -85,7 +85,7 @@ public class LoginScreen extends JFrame {
         Theme.CardPanel card = new Theme.CardPanel();
         card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
         card.setBorder(new EmptyBorder(28, 38, 28, 38));
-        card.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
+        card.setComponentOrientation(Lang.en ? ComponentOrientation.LEFT_TO_RIGHT : ComponentOrientation.RIGHT_TO_LEFT);
         card.setPreferredSize(new Dimension(390, 500));
         JLabel title = new JLabel(Lang.t("إنشاء حساب جديد"), SwingConstants.CENTER);
         title.setFont(Theme.TITLE);
@@ -161,7 +161,7 @@ public class LoginScreen extends JFrame {
                     } else if (finalError != null) {
                         JOptionPane.showMessageDialog(dlg,
                                 Lang.t("تعذر إنشاء الحساب — تأكد من تشغيل Oracle وبيانات الاتصال")
-                                + "\nسبب الخطأ: " + finalError);
+                                + Lang.t("\nسبب الخطأ: ") + finalError);
                     } else {
                         JOptionPane.showMessageDialog(dlg,
                                 Lang.t("تم إنشاء الحساب بنجاح، سجّل دخولك دلوقتي"));
@@ -230,13 +230,13 @@ public class LoginScreen extends JFrame {
                     if (user.equals("admin") && pass.equals("admin")) {
                         JOptionPane.showMessageDialog(this,
                                 Lang.t("تعذر الاتصال بقاعدة البيانات — دخول تجريبي بصلاحيات صاحب المكتب")
-                                + "\nسبب الخطأ: " + finalError);
+                                + Lang.t("\nسبب الخطأ: ") + finalError);
                         new MainFrame("مدير النظام", "محامي صاحب المكتب").setVisible(true);
                         dispose();
                     } else {
                         JOptionPane.showMessageDialog(this,
                                 Lang.t("تعذر الاتصال بقاعدة البيانات — تأكد من تشغيل Oracle وبيانات الاتصال")
-                                + "\nسبب الخطأ: " + finalError);
+                                + Lang.t("\nسبب الخطأ: ") + finalError);
                     }
                 } else if (finalName == null) {
                     JOptionPane.showMessageDialog(this, Lang.t("اسم المستخدم أو كلمة المرور غير صحيحة"));

@@ -21,7 +21,7 @@ public class StatsPanel extends JPanel {
         JPanel charts = new JPanel(new GridLayout(1, 2, 14, 0));
         charts.setBackground(Theme.IVORY);
         charts.setBorder(new javax.swing.border.EmptyBorder(14, 14, 14, 14));
-        charts.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
+        charts.setComponentOrientation(Lang.en ? ComponentOrientation.LEFT_TO_RIGHT : ComponentOrientation.RIGHT_TO_LEFT);
         charts.add(byType);
         charts.add(byStatus);
         add(charts, BorderLayout.CENTER);
